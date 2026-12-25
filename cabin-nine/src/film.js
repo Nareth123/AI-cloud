@@ -15,7 +15,7 @@ export const isBlack = (t) => t >= K.black && t < K.epilogue;
 export async function createFilm(canvas, w, h) {
   const renderer = new THREE.WebGPURenderer({ canvas, antialias: false });
   renderer.setPixelRatio(1); renderer.setSize(w, h, false);
-  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.25; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
   await renderer.init();
   const uFog = uniform(.06), uAir = uniform(new THREE.Color()), scene = new THREE.Scene(); scene.background = new THREE.Color(0x070b10);
   scene.fogNode = fog(uAir, densityFogFactor(uFog));
