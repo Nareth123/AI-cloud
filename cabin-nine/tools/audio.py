@@ -13,10 +13,14 @@ def put(x, t, g=1, pan=0, send=.3):
 def env(d, a, r): t = T(d); return np.clip(t / a, 0, 1) * np.clip((d - t) / r, 0, 1)
 def curve(pts): return np.interp(np.arange(N) / SR, [p[0] for p in pts], [p[1] for p in pts])
 t = np.arange(N) / SR
-# room tone and fluorescent-style mains hum
-put(noise(D, 60, 420) * curve([(0, 0), (4, .5), (52.6, .7), (53, .25), (57, .2), (60.4, 0), (62.4, 0), (63.5, .5), (69.7, .5), (69.75, 0)]), 0, .018, 0, 0)
-hum = sum(np.sin(2 * np.pi * f * t) / k for k, f in [(1, 60), (2, 120), (3, 180), (5, 300)])
-put(hum * curve([(5, 0), (7, 1), (14, 1), (14.02, 0), (21, 0), (21.05, .8), (24, .7), (26.2, .5), (28.4, .3), (30.2, 0)]), 0, .012, 0, .1)
+# night air: slow gusts through pines, muffled at the desk and indoors
+gust = np.interp(t, np.arange(0, D + 2, 2), R.uniform(.45, 1, D // 2 + 1))
+put(noise(D, 180, 1100) * gust * curve([(0, .8), (13.98, .8), (14, .15), (20.98, .15), (21, .9), (39, .9), (41, .3), (52, .3), (52.8, .55), (57, .4), (60.4, 0), (62.4, 0), (63.4, .15), (69.7, .15), (69.75, 0)]), 0, .034, 0, .2)
+# crickets, which stop dead when the second lantern dies
+for i, (f, p, rate) in enumerate([(4150, -.8, 2.1), (4420, .7, 1.7), (3890, .2, 2.6), (4680, -.3, 1.3)]):
+    ph = (t * rate + i * .37) % 1; chirp = (ph < .42) * np.sin(np.pi * np.clip(ph / .42, 0, 1)) * (.5 + .5 * np.sin(2 * np.pi * 31 * t))
+    put(np.sin(2 * np.pi * f * t) * chirp * curve([(0, 1), (13.98, 1), (14, .1), (20.98, .1), (21, 1), (26.18, 1), (26.22, 0)]), 0, .016, p, .25)
+put(sum(np.sin(2 * np.pi * f * t) / k for k, f in [(1, 60), (2, 120), (3, 180)]) * curve([(14, 0), (14.02, 1), (20.98, 1), (21, 0), (62.4, 0), (63.4, 1), (69.7, 1), (69.75, 0)]), 0, .007, 0, 0)
 # drone: slow detuned lows that climb until the television
 for i, (f, p) in enumerate([(41.2, -.5), (43.6, .5), (61.7, 0), (87.3, -.3), (92.5, .4)]):
     lfo = .7 + .3 * np.sin(2 * np.pi * (.07 + i * .023) * t + i)
@@ -32,14 +36,17 @@ def bell(d):
     y = np.convolve(hits, r)[:len(x) + SR // 3]; return y / np.abs(y).max()
 for i, (a, d) in enumerate(C['rings']): put(bell(d), a, .2, -.35, .25)
 def step(soft=1):
-    x = T(.22); return noise(.22, 50, 260) * np.exp(-x * 28) * .8 + noise(.22, 900, 3200) * np.exp(-x * 55) * .1 * soft
+    x = T(.32); crackle = noise(.32, 1200, 7500) * (R.random(len(x)) > .8) * np.exp(-((x - .09) / .08) ** 2)
+    return noise(.32, 60, 240) * np.exp(-x * 26) * .7 + crackle * .55 * soft
 k = 0
 while K['walk'] + k / C['stepHz'] < 31.8: put(step(), K['walk'] + .1 + k / C['stepHz'], .085, .12 * (-1) ** k, .35); k += 1
 for a in (32.4, 33.1): put(step(), a, .07, 0, .35)
 def thunk(d=1.2, f=70):
     x = T(d); return np.sin(2 * np.pi * f * x * (1 - .15 * x)) * np.exp(-x * 7) + noise(d, 300, 3000) * np.exp(-x * 60) * .35
 for i, a in enumerate(C['lampsOut']): put(thunk(), a, .26 + .03 * i, 0, .7); put(noise(.35, 2500, 9000) * (R.random(int(.35 * SR)) > .985), a - .35, .12, 0, .4)
-for a in (11.2, 11.65): put(noise(.25, 2500, 9000) * (R.random(int(.25 * SR)) > .985), a, .09, 0, .4)
+for a in (11.2, 11.65, 25.05): put(noise(.25, 2500, 9000) * (R.random(int(.25 * SR)) > .985), a, .09, 0, .4)
+# the figure between the cabins
+x = T(1.6); put(sum(np.sin(2 * np.pi * f * x) for f in (311, 330, 466, 494)) * np.exp(-x * 1.5) * np.clip(x / .02, 0, 1), 25.05, .05, -.5, .8)
 # handle, creak (stick-slip pulses through wooden resonances)
 for a in (C['handle'], C['handle'] + .55, C['handle'] + .8): put(noise(.12, 1200, 5200) * np.exp(-T(.12) * 45), a, .06, .1, .4)
 def creak(d, f0, f1):

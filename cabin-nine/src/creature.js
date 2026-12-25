@@ -80,12 +80,16 @@ export function buildGuest() {
 export function buildClerk() {
   const g = new THREE.Group(), suit = new THREE.MeshStandardNodeMaterial({ color: 0x6a5442, roughness: .9 }), shirt = new THREE.MeshStandardNodeMaterial({ color: 0xb8a98a, roughness: .9 }), skin = new THREE.MeshStandardNodeMaterial({ color: 0x9a7358, roughness: .7 }), hair = new THREE.MeshStandardNodeMaterial({ color: 0x140d09, roughness: .8 });
   const add = (geo, m, x, y, z, sx = 1, sy = 1, sz = 1, rx = 0, rz = 0) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); o.scale.set(sx, sy, sz); o.rotation.set(rx, 0, rz); g.add(o); return o; };
-  add(new THREE.CapsuleGeometry(.2, .42, 8, 24), suit, 0, 1.16, 0, 1.08, 1, .62);
+  add(new THREE.CapsuleGeometry(.2, .42, 8, 24), suit, 0, 1.16, 0, .95, 1, .6);
   add(new THREE.CapsuleGeometry(.1, .3, 6, 16), shirt, 0, 1.28, -.07, .5, 1, .6);
   add(new THREE.CylinderGeometry(.05, .06, .14, 16), skin, 0, 1.52, 0);
   add(new THREE.SphereGeometry(.1, 32, 24), skin, 0, 1.66, 0, .9, 1.22, 1);
   add(new THREE.SphereGeometry(.106, 32, 24), hair, 0, 1.7, .022, .96, 1.14, 1);
-  for (const s of [-1, 1]) { add(new THREE.CapsuleGeometry(.055, .5, 6, 12), suit, s * .25, 1.13, 0, 1, 1, 1, 0, s * .1); add(new THREE.CapsuleGeometry(.08, .75, 6, 12), suit, s * .1, .45, 0); }
+  // ranger hat
+  const felt = new THREE.MeshStandardNodeMaterial({ color: 0x8a6a44, roughness: .95 }), band = new THREE.MeshStandardNodeMaterial({ color: 0x20130b, roughness: .8 });
+  add(new THREE.CylinderGeometry(.215, .22, .014, 40), felt, 0, 1.745, 0, .92, 1, 1.08); add(new THREE.CylinderGeometry(.07, .108, .14, 28), felt, 0, 1.82, 0); add(new THREE.CylinderGeometry(.109, .112, .03, 28), band, 0, 1.766, 0);
+  for (const s of [-1, 1]) add(new THREE.SphereGeometry(.012, 10, 8), hair, s * .034, 1.675, -.094);
+  for (const s of [-1, 1]) { add(new THREE.CapsuleGeometry(.055, .5, 6, 12), suit, s * .23, 1.13, 0, 1, 1, 1, 0, s * .1); add(new THREE.CapsuleGeometry(.08, .75, 6, 12), suit, s * .1, .45, 0); }
   add(new THREE.CapsuleGeometry(.045, .26, 6, 12), suit, .27, 1.05, -.17, 1, 1, 1, 1.4);
   const lens = add(new THREE.SphereGeometry(.034, 20, 16), new THREE.MeshBasicNodeMaterial({ color: new THREE.Color(9, 8, 6) }), .27, 1.08, -.37);
   g.userData.lens = lens; return g;

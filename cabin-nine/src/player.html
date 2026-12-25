@@ -1,23 +1,23 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>The Ninth Door</title>
-<meta name="claude:search" content="A 70-second horror short film set in a 1970s hotel, rendered live in the browser with WebGPU and three.js. Press play to watch, scrub the timeline, go fullscreen, or switch to the recorded version. Dark, warm, grainy 1974 film look with a haunted corridor, a ringing switchboard and an old television. Real-time 3D scary movie.">
+<html lang="en"><head><meta charset="utf-8"><title>Cabin Nine</title>
+<meta name="claude:search" content="A 70-second horror short film set in a forest in 1974, in vertical phone format, rendered live in the browser with WebGPU and three.js. Press play to watch, scrub the timeline, go fullscreen, or switch to the recorded version. Dark, warm, grainy 1974 film look with a haunted trail between log cabins, a ringing switchboard and an old television. Real-time 3D scary movie.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>/*FONT*/
 :root{color-scheme:dark}*{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}body{background:#0a0504;color:#eddcb4;font:16px/1.5 "Young Serif",Georgia,serif;display:grid;place-items:center;overflow:hidden}
-main{width:min(100vw,calc((100vh - 64px)*16/9))}
-#stage{position:relative;aspect-ratio:16/9;background:#000 url(poster.jpg) center/cover;overflow:hidden}
+main{width:min(100vw,calc((100vh - 64px)*9/16))}
+#stage{position:relative;aspect-ratio:9/16;background:#000 url(poster.jpg) center/cover;overflow:hidden}
 #stage canvas,#stage video{position:absolute;inset:0;width:100%;height:100%;display:none}#stage.live canvas,#stage.rec video{display:block}
 #start{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:clamp(8px,2vw,18px);text-align:center;padding:16px;background:rgba(6,2,1,.62)}
 .live #start,.rec #start{display:none}
-h1{margin:0;font-weight:400;font-size:clamp(30px,8vw,76px);line-height:1.05;color:#d8432a}p{margin:0;max-width:44ch;font-size:clamp(13px,2.2vw,16px)}
+h1{margin:0;font-weight:400;font-size:clamp(34px,7vh,60px);line-height:1.05;color:#d8432a}p{margin:0;max-width:44ch;font-size:clamp(13px,2.2vw,16px)}
 button{font:inherit;color:inherit;background:none;border:0;min-height:44px;padding:0 14px;cursor:pointer}button:focus-visible,input:focus-visible{outline:2px solid #eddcb4;outline-offset:2px}
 #play{background:#b3301b;color:#fff3da;padding:0 28px;font-size:18px}#play:disabled{background:#4a1c13;cursor:wait}
 #bar{display:flex;align-items:center;gap:6px;height:64px;padding:0 10px}#seek{flex:1;accent-color:#b3301b;height:44px}#time{font-size:14px;font-variant-numeric:tabular-nums}
 @media(max-width:480px){#start p{display:none}}
 </style></head><body>
-<main><div id="stage"><canvas id="gl"></canvas><canvas id="titles" width="1280" height="720"></canvas><video id="vid" src="ninth-door.mp4" preload="none" playsinline controls></video>
-<div id="start"><h1>The Ninth Door</h1><p>70 seconds. Use headphones. Contains flickering light, a loud noise and a sudden scare.</p><button id="play" disabled>Preparing the set</button><button id="rec">Play the recording instead</button></div></div>
+<main><div id="stage"><canvas id="gl"></canvas><canvas id="titles" width="720" height="1280"></canvas><video id="vid" src="cabin-nine.mp4" preload="none" playsinline controls></video>
+<div id="start"><h1>Cabin Nine</h1><p>70 seconds. Use headphones. Contains flickering light, a loud noise and a sudden scare.</p><button id="play" disabled>Preparing the set</button><button id="rec">Play the recording instead</button></div></div>
 <div id="bar"><button id="toggle" disabled>Play</button><input id="seek" type="range" min="0" max="70" step="0.04" value="0" aria-label="Position in film" disabled><span id="time">0:00</span><button id="full">Fullscreen</button></div></main>
 <audio id="snd" src="soundtrack.mp3" preload="auto"></audio>
 <script type="module" src="player.js"></script></body></html>
