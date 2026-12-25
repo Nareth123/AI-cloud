@@ -14,6 +14,8 @@ $('full').onclick = () => (document.fullscreenElement ? document.exitFullscreen(
 seek.oninput = () => { stage.classList.add('live'); snd.currentTime = +seek.value; };
 addEventListener('keydown', (e) => { if (e.code === 'Space' && !/BUTTON|INPUT/.test(e.target.tagName)) { e.preventDefault(); toggle(); } });
 try {
+  // load the whole soundtrack first so seeking works on any host
+  snd.src = URL.createObjectURL(await (await fetch('soundtrack.mp3')).blob());
   await document.fonts.load('40px "Young Serif"'); film = await createFilm($('gl'), 720, 1280);
   // draw one frame of every shot first so shaders are compiled before play
   for (const t of [9, 16, 23, 37, 50, 54, 59, 66]) { film.draw(t); await new Promise(requestAnimationFrame); }
