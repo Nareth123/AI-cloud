@@ -1,0 +1,10 @@
+{
+  "fps": 24, "duration": 70,
+  "shots": {"title":0, "hall":5, "board":14, "walk":21, "door":32, "tv":40, "turn":52, "back":57, "black":60.4, "epilogue":62.4},
+  "rings": [[14.6,1.8],[17.6,1.8],[65.9,1.7],[68.4,1.0]],
+  "lampsOut": [24.0,26.2,28.4,30.2],
+  "handle": 34.4, "doorOpen": [35.4,39.4],
+  "bursts": [43.6,46.0,48.2,50.2],
+  "lastLampOut": 55.2, "scare": 58.3,
+  "stepHz": 1.7
+}
